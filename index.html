@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLT &amp; SOUND — Industrial Audio &amp; Desk Objects</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Strip -->
+  <div class="announcement-bar">
+    FREE EXPRESS SHIPPING ON ORDERS OVER $120 &bull; 2-YEAR HARDWARE WARRANTY
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">V/S</span>
+        <span>VOLT &amp; SOUND</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#collection">Collection</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+
+      <button id="open-cart-btn" class="cart-pill">
+        <span>BAG</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Editorial Centered Hero -->
+  <section class="hero">
+    <div class="container hero-container">
+      <p class="hero-kicker">SERIES 04 &mdash; STUDIO HARDWARE</p>
+      <h1>Objects engineered for pure sound and focus.</h1>
+      <p class="hero-lead">
+        Machined aluminum headphones, tactile wireless keyboards, and modular desktop power systems built to outlast trends.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#collection" class="btn btn-dark">Shop Series 04</a>
+        <a href="#engineering" class="btn btn-outline">Acoustic Specs</a>
+      </div>
+
+      <!-- Bento Highlight Strip -->
+      <div class="bento-strip">
+        <div class="bento-box bento-main">
+          <span class="bento-tag">FLAGSHIP RELEASE</span>
+          <h2>AeroStudio ANC Pro</h2>
+          <p>40mm beryllium drivers &bull; 45-hour battery &bull; Lossless USB-C DAC</p>
+          <div class="bento-footer">
+            <span class="bento-price">$249.00</span>
+            <button class="btn btn-accent" onclick="addToCart(1)">+ Quick Add</button>
+          </div>
+        </div>
+
+        <div class="bento-box bento-stat">
+          <span class="stat-big">24-Bit</span>
+          <span class="stat-label">96kHz Lossless Wireless Audio</span>
+        </div>
+
+        <div class="bento-box bento-stat">
+          <span class="stat-big">6063</span>
+          <span class="stat-label">Bead-Blasted CNC Aluminum</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Catalog with Live Search & Filters -->
+  <section id="collection" class="container section-space">
+    <div class="toolbar">
+      <div class="filter-tabs" id="gear-filters">
+        <button data-category="all" class="tab-btn active">All Objects</button>
+        <button data-category="audio" class="tab-btn">Audio</button>
+        <button data-category="keyboards" class="tab-btn">Keyboards</button>
+        <button data-category="power" class="tab-btn">Power</button>
+      </div>
+
+      <div class="search-wrap">
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search hardware (e.g. DAC, 75%, GaN)..." 
+          aria-label="Search products"
+        />
+      </div>
+    </div>
+
+    <div id="gear-grid" class="product-grid"></div>
+  </section>
+
+  <!-- Engineering Specs Section -->
+  <section id="engineering" class="specs-band">
+    <div class="container">
+      <div class="specs-header">
+        <p class="hero-kicker">DESIGN PHILOSOPHY</p>
+        <h2>Built like precision instruments.</h2>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-code">SPEC // 01</div>
+          <h3>Zero-Plastic Enclosures</h3>
+          <p>Every chassis is milled from solid blocks of recyclable anodized aluminum for acoustic rigidity.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-code">SPEC // 02</div>
+          <h3>User-Serviceable Parts</h3>
+          <p>Magnetic ear cushions, hot-swappable key switches, and modular batteries snap off without tools.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-code">SPEC // 03</div>
+          <h3>Multi-Host Switching</h3>
+          <p>Pair up to three workstations simultaneously and toggle between them with a single physical switch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="showroom" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VOLT &amp; SOUND</strong>
+        <p>Industrial Audio &amp; Workspace Hardware &bull; Est. 2026</p>
+      </div>
+      <a href="#collection" class="btn btn-outline">Back to Catalog &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Quick-View Product Modal -->
+  <div id="quick-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close" aria-label="Close modal">&times;</button>
+      <span id="modal-tag" class="card-kicker">AUDIO</span>
+      <h3 id="modal-title">Product Name</h3>
+      <p id="modal-desc" class="modal-desc">Product details</p>
+      <div class="modal-specs-box" id="modal-specs"></div>
+      <div class="modal-bottom">
+        <span id="modal-price" class="modal-price">$0.00</span>
+        <button id="modal-add-btn" class="btn btn-dark">+ Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div id="cart-drawer" class="drawer-overlay hidden">
+    <div id="cart-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div>
+        <div class="drawer-head">
+          <h3>YOUR BAG</h3>
+          <button id="close-cart-btn" class="drawer-close" aria-label="Close bag">&times;</button>
+        </div>
+        <div id="cart-items" class="drawer-items"></div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="subtotal-row">
+          <span>SUBTOTAL</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-btn" class="btn btn-dark btn-block">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Added to bag</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
